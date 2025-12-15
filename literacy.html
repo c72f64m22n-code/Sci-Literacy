@@ -1,0 +1,691 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Scientific Literacy Lab&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Warm Neutrals &amp; Clinical Blue --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!--<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Background: Stone-50 (Warm off-white)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Text: Slate-800 (Dark readable grey)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Primary Accent: Teal-600 (Trust, Science)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Secondary Accent: Amber-500 (Warning/Attention)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Success: Emerald-600</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Chart Container Styling - Mandatory Requirements */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 300px; /* Mobile height */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: 400px; /* Tablet/Desktop height */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Transition utilities */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in { animation: fadeIn 0.5s ease-in-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-item.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 2px solid #0d9488; /* teal-600 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #0f766e; /* teal-700 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan:<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">         </span>Structure: Tab-based SPA ("The Lab Modules").</p>
+<p class="p1"><span class="Apple-converted-space">         </span>Why: The source content is distinct (Media, Data, Hierarchy, Method, Essay). A tabbed interface allows students to focus on one cognitive task at a time without scrolling fatigue.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>Flow: Intro -&gt; Media Literacy (Scenario) -&gt; Data Logic (Chart) -&gt; Source Hierarchy (Interactive List) -&gt; Experiment Design (Form) -&gt; Reflection.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>Interaction: Immediate feedback on answers to reinforce learning.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices:</p>
+<p class="p1"><span class="Apple-converted-space">         </span>1. Hype Detective: Text Card + Quiz. Goal: Analyze text. Interaction: Reveal answers.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>2. Correlation: Chart.js Line Chart. Goal: Visualize false correlation. Interaction: Toggle "Hidden Variable" overlay.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>3. Hierarchy: Drag/Sort List (simulated with buttons). Goal: Rank evidence. Interaction: Reorder items.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>4. Method: Input Form. Goal: Structure an experiment. Interaction: Validation.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>5. Essay: Text Area. Goal: Synthesis. Interaction: Show rubric/key points.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-white border-b border-stone-200 sticky top-0 z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center h-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-8 h-8 bg-teal-600 rounded flex items-center justify-center text-white font-bold text-lg"&gt;TL&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-bold text-xl tracking-tight text-slate-900"&gt;Scientific Literacy Lab&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-sm text-stone-500 hidden sm:block"&gt;Scientific Literacy &amp; Critical Thinking&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;nav class="flex space-x-1 sm:space-x-8 overflow-x-auto no-scrollbar pb-1" aria-label="Tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('intro')" id="tab-intro" class="nav-item active whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Intro</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module1')" id="tab-module1" class="nav-item whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>1. Hype Detective</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module2')" id="tab-module2" class="nav-item whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>2. Data Logic</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module3')" id="tab-module3" class="nav-item whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>3. Evidence Ranker</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module4')" id="tab-module4" class="nav-item whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>4. Method Builder</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module5')" id="tab-module5" class="nav-item whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-stone-500 hover:text-stone-700 hover:border-stone-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>5. Reflection</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="flex-grow max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- INTRO TAB --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-intro" class="fade-in block"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 text-center max-w-3xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 class="text-3xl font-bold text-slate-900 mb-4"&gt;Navigating Evidence in the Information Age&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-stone-600 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>In a world of viral misinformation and "fake news," scientific literacy is an essential skill.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>This interactive assignment will test your ability to evaluate sources, spot logical fallacies,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>and think like a scientist.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 bg-teal-50 rounded-lg border border-teal-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-teal-800 mb-2"&gt;You will learn to:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="list-disc list-inside text-teal-700 space-y-1 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;Identify bias in media reports.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;Distinguish correlation from causation.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;Rank evidence by reliability.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;Design valid experiments.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 bg-amber-50 rounded-lg border border-amber-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-amber-800 mb-2"&gt;Assignment Details:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="list-disc list-inside text-amber-700 space-y-1 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;strong&gt;Level:&lt;/strong&gt; Undergraduate&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;strong&gt;Time:&lt;/strong&gt; 60–90 Minutes&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;&lt;strong&gt;Output:&lt;/strong&gt; Interactive exercises &amp; Short Essay&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('module1')" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-8 rounded-full transition shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Start Assignment &amp;rarr;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- MODULE 1: THE HYPE DETECTIVE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-module1" class="fade-in hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-slate-900"&gt;Part 1: The "Hype" Detective&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-stone-600 mt-2"&gt;Analyze the media snippet below. Your goal is to identify scientific flaws before believing the hype.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- The Fake Article --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-lg shadow-sm border border-stone-200 overflow-hidden self-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-slate-100 p-3 border-b border-stone-200 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-3 h-3 rounded-full bg-red-400"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-3 h-3 rounded-full bg-yellow-400"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-3 h-3 rounded-full bg-green-400"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs text-stone-500 font-mono"&gt;social-feed.com/viral&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide"&gt;Viral Trend&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-extrabold text-slate-900 mt-3 mb-4 leading-tight"&gt;New Study Proves Chocolate Cures Insomnia!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="prose prose-stone text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="mb-4"&gt;"A revolutionary new study conducted by the &lt;strong&gt;SweetDreams Institute&lt;/strong&gt; (a subsidiary of &lt;em&gt;ChocoGlobale&lt;/em&gt;) has found that eating 50g of dark chocolate before bed guarantees a perfect night's sleep."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="mb-4"&gt;"The study followed &lt;strong&gt;10 participants&lt;/strong&gt; over &lt;strong&gt;three days&lt;/strong&gt;. 8 out of 10 reported falling asleep faster."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="italic text-stone-500 border-l-4 border-stone-300 pl-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Dr. A. Sugarman says, 'This is the breakthrough we've been waiting for. Throw away your sleeping pills!'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-6 flex items-center gap-4 text-stone-400 text-sm border-t border-stone-100 pt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;❤️ 45K Likes&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;🔁 12K Shares&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Analysis Panel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Q1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-lg border-l-4 border-teal-500 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;1. Identify Source Bias&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-3"&gt;Who conducted the study? Is there a conflict of interest?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="m1-q1" class="w-full p-2 border border-stone-300 rounded text-sm mb-2 focus:ring-2 focus:ring-teal-500 focus:outline-none" rows="2" placeholder="Type your observation here..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="toggleFeedback('fb-m1-q1')" class="text-xs text-teal-600 font-semibold hover:underline"&gt;Check Analysis&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="fb-m1-q1" class="hidden mt-2 p-3 bg-teal-50 text-teal-800 text-sm rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;Feedback:&lt;/strong&gt; Major conflict of interest. The "SweetDreams Institute" is owned by "ChocoGlobale" (a chocolate company). They have a financial incentive to say chocolate works.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Q2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-lg border-l-4 border-teal-500 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;2. Sample Size Scrutiny&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-3"&gt;The study used 10 people. Why is this problematic?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="m1-q2" class="w-full p-2 border border-stone-300 rounded text-sm mb-2 focus:ring-2 focus:ring-teal-500 focus:outline-none" rows="2" placeholder="Explain why 10 isn't enough..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="toggleFeedback('fb-m1-q2')" class="text-xs text-teal-600 font-semibold hover:underline"&gt;Check Analysis&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="fb-m1-q2" class="hidden mt-2 p-3 bg-teal-50 text-teal-800 text-sm rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;Feedback:&lt;/strong&gt; A sample size of 10 is statistically insignificant. Individual quirks or the placebo effect could easily skew results. Large studies usually need hundreds or thousands of participants to generalize results.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Q3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-5 rounded-lg border-l-4 border-teal-500 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;3. Control Group&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-3"&gt;What is missing from the study design?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center space-x-2 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="radio" name="control-q" class="text-teal-600 focus:ring-teal-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-sm"&gt;More types of chocolate&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="flex items-center space-x-2 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="radio" name="control-q" id="correct-control" class="text-teal-600 focus:ring-teal-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-sm"&gt;A group eating non-chocolate candy (Placebo)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="checkRadio('correct-control', 'fb-m1-q3')" class="mt-2 text-xs text-teal-600 font-semibold hover:underline"&gt;Check Answer&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="fb-m1-q3" class="hidden mt-2 p-3 bg-teal-50 text-teal-800 text-sm rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;Correct!&lt;/strong&gt; Without a control group (who took a placebo or nothing), we don't know if the chocolate caused the sleep or if they just slept better because they *thought* they would (Placebo Effect).</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- MODULE 2: DATA LOGIC (CORRELATION) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-module2" class="fade-in hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-slate-900"&gt;Part 2: Correlation vs. Causation&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-stone-600 mt-2"&gt;A local newspaper claims: &lt;em&gt;"Buying Sunglasses Causes Sunburns!"&lt;/em&gt; based on the data below.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Chart Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-4 rounded-lg shadow-sm border border-stone-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-center font-bold text-slate-700 mb-4"&gt;Summer Trends Report&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="correlationChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 flex justify-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="revealConfounder()" class="bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium py-2 px-4 rounded transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Reveal Hidden Variable</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Logic Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-teal-50 border border-teal-100 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-teal-900 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xl"&gt;⚠️&lt;/span&gt; Logical Fallacy Alert</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-teal-800 mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Just because two lines go up together (Correlation), doesn't mean one causes the other (Causation).</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;1. Analyze the Logic&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-2"&gt;Why is the headline "Buying Sunglasses Causes Sunburns" flawed?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select id="logic-select" class="w-full p-2 border border-stone-300 rounded text-sm appearance-none bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="" disabled selected&gt;Select the best explanation...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="wrong"&gt;Sunglasses actually protect you from burns.&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="correct"&gt;Correlation does not equal causation; a third variable is likely involved.&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="wrong"&gt;The data must be faked.&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;2. Identify the Confounding Variable&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-2"&gt;What "hidden" factor causes BOTH sunglasses sales AND sunburns to rise?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="confounder-input" class="w-full p-2 border border-stone-300 rounded text-sm" placeholder="Type your guess..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="checkConfounder()" class="mt-2 text-xs text-teal-600 font-semibold hover:underline"&gt;Submit Guess&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="confounder-feedback" class="hidden mt-2 text-sm font-bold text-teal-700"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 border-t border-stone-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-slate-800 mb-2"&gt;3. Rewrite the Headline&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-500 italic mb-2"&gt;Try: "Summer Sun Drives Increase in Both Eyewear Sales and Skin Damage"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- MODULE 3: HIERARCHY OF EVIDENCE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-module3" class="fade-in hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-slate-900"&gt;Part 3: The Hierarchy of Evidence&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-stone-600 mt-2"&gt;Rank these sources from &lt;strong&gt;Most Reliable (1)&lt;/strong&gt; to &lt;strong&gt;Least Reliable (5)&lt;/strong&gt;. Click the arrows to move items.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Interactive List --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white rounded-lg shadow-sm border border-stone-200 p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul id="rank-list" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Items populated by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="checkRanking()" class="mt-6 w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Check My Ranking</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="rank-feedback" class="mt-4 text-center text-sm font-bold hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Info Panel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-stone-50 rounded-lg p-6 border border-stone-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-slate-800 mb-4"&gt;Why does rigor matter?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-4 text-sm text-stone-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;strong class="text-teal-700"&gt;Peer Review:&lt;/strong&gt; The gold standard. Other experts critique the work anonymously before it's published to catch errors and bias.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;strong class="text-teal-700"&gt;Gov Agencies (CDC/WHO):&lt;/strong&gt; Based on consensus of many experts, though sometimes slow to update.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;&lt;strong class="text-amber-700"&gt;Viral Videos/Blogs:&lt;/strong&gt; Often lack checks, balance, or expertise. Driven by clicks (engagement), not truth.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- MODULE 4: SCIENTIFIC METHOD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-module4" class="fade-in hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-slate-900"&gt;Part 4: The Scientific Method in Action&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-stone-600 mt-2"&gt;&lt;strong&gt;Scenario:&lt;/strong&gt; You want to test if listening to classical music helps plants grow taller.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-lg shadow-sm border border-stone-200 p-8 max-w-3xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;form id="experiment-form" onsubmit="validateExperiment(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block font-bold text-slate-700 mb-1"&gt;1. Hypothesis&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-stone-500 mb-2"&gt;Format: "If [I do this], then [this will happen]..."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="input-hypo" class="w-full p-3 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="If I play classical music to plants, then..." required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block font-bold text-slate-700 mb-1"&gt;2. Independent Variable&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-stone-500 mb-2"&gt;The ONE thing you change.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select id="input-iv" class="w-full p-3 border border-stone-300 rounded bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="" disabled selected&gt;Choose one...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="wrong1"&gt;The type of plant&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="correct"&gt;The presence of Music&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;option value="wrong2"&gt;The amount of water&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block font-bold text-slate-700 mb-1"&gt;3. Dependent Variable&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-stone-500 mb-2"&gt;The thing you measure.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="input-dv" class="w-full p-3 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="e.g., Height in cm" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block font-bold text-slate-700 mb-1"&gt;4. Constants&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-stone-500 mb-2"&gt;List at least two things to keep the same for a fair test.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="input-constants" class="w-full p-3 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none" rows="2" placeholder="e.g., Amount of light, type of soil..." required&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Validate Experiment Design</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="experiment-feedback" class="hidden mt-6 bg-green-50 border border-green-200 p-4 rounded text-green-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold"&gt;Experiment Approved!&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>You have correctly identified the structure. By changing &lt;em&gt;only&lt;/em&gt; the music (Independent) and measuring growth (Dependent) while keeping light/water constant, you ensure any growth difference is actually due to the music.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- MODULE 5: REFLECTION --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="content-module5" class="fade-in hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-slate-900"&gt;Part 5: Why It Matters&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-stone-600 mt-2"&gt;Reflect on the broader impact of scientific literacy in society.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white rounded-lg shadow-sm border border-stone-200 p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block font-bold text-slate-800 mb-2"&gt;Short Essay Prompt&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-stone-600 mb-4 bg-stone-50 p-3 rounded italic"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>"In an era of 'fake news' and viral misinformation, why is scientific literacy important for a functioning democracy? How does understanding science help a regular citizen vote on issues like climate change, public health, or technology?"</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="essay-input" class="w-full p-4 border border-stone-300 rounded h-48 focus:ring-2 focus:ring-teal-500 focus:outline-none" placeholder="Write your reflection here (150-200 words)..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-4 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs text-stone-400" id="word-count"&gt;0 words&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="submitEssay()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Submit &amp; Review Key Points</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:col-span-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="rubric-display" class="bg-stone-100 rounded-lg p-6 h-full border border-stone-200 opacity-50 pointer-events-none transition-opacity duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-bold text-slate-800 mb-3 border-b border-stone-300 pb-2"&gt;Key Talking Points&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-stone-500 mb-4"&gt;Complete your essay to unlock these points.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="space-y-3 text-sm text-stone-700 hidden" id="rubric-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-teal-600 font-bold"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;&lt;strong&gt;Informed Voting:&lt;/strong&gt; Citizens need facts, not hype, to vote on funding for science or health policies.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-teal-600 font-bold"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;&lt;strong&gt;Personal Health:&lt;/strong&gt; distinguishing snake oil (chocolate cures) from medical treatment saves lives.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-teal-600 font-bold"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;&lt;strong&gt;Community Safety:&lt;/strong&gt; Understanding herd immunity or climate data protects the whole community.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-white border-t border-stone-200 mt-auto py-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-5xl mx-auto px-4 text-center text-sm text-stone-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&amp;copy; 2025. Educational Interactive Assignment.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- JavaScript Logic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- State Management ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTab: 'intro',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>confounderRevealed: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rankOrder: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'tiktok', text: 'Viral TikTok Video', type: 'low' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'blog', text: 'Sponsored Blog Post', type: 'low' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'news', text: 'Reputable Newspaper', type: 'med' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'gov', text: 'Gov Health Website (CDC)', type: 'high' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'journal', text: 'Peer-Reviewed Journal', type: 'high' }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Navigation ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function switchTab(tabId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Tab UI</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.nav-item').forEach(el =&gt; el.classList.remove('active', 'text-teal-700', 'border-teal-600'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const activeTab = document.getElementById(`tab-${tabId}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(activeTab) activeTab.classList.add('active', 'text-teal-700', 'border-teal-600');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Hide all content sections</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('section[id^="content-"]').forEach(el =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>el.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Show selected content</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`content-${tabId}`).classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Special initialization for charts if needed</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(tabId === 'module2' &amp;&amp; !window.chartInitialized) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initChart();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.chartInitialized = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module 1: Hype Detective ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleFeedback(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(id).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkRadio(correctId, feedbackId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const el = document.getElementById(correctId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(el.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById(feedbackId).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Not quite. Think about what would happen if the participants just 'thought' they would sleep better.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module 2: Chart &amp; Data ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let correlationChart;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initChart() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx = document.getElementById('correlationChart').getContext('2d');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>labels: ['June 1', 'June 15', 'July 1', 'July 15', 'Aug 1', 'Aug 15'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>datasets: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>label: 'Sunglasses Sales ($)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [1200, 1500, 2200, 2800, 3000, 2900],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>borderColor: 'rgb(13, 148, 136)', // Teal</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>backgroundColor: 'rgba(13, 148, 136, 0.1)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>tension: 0.4,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>yAxisID: 'y'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>label: 'Reported Sunburns',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [15, 25, 45, 60, 65, 50],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>borderColor: 'rgb(245, 158, 11)', // Amber</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>backgroundColor: 'rgba(245, 158, 11, 0.1)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>tension: 0.4,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>yAxisID: 'y1'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>correlationChart = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'line',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: data,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>interaction: { mode: 'index', intersect: false },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>legend: { position: 'top' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>tooltip: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>callbacks: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>label: function(context) {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>return context.dataset.label + ': ' + context.raw;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scales: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>type: 'linear',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>display: true,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>position: 'left',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>title: { display: true, text: 'Sales ($)' }</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y1: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>type: 'linear',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>display: true,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>position: 'right',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>grid: { drawOnChartArea: false },</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>title: { display: true, text: 'Cases' }</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function revealConfounder() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!correlationChart) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sunData = [8, 9, 10, 10, 9.5, 9]; // UV Index proxy</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!state.confounderRevealed) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add the dataset</p>
+<p class="p1"><span class="Apple-converted-space">                </span>correlationChart.data.datasets.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>label: 'UV Index / Sun Exposure',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>data: sunData,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>borderColor: 'rgb(239, 68, 68)', // Red</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>borderDash: [5, 5],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>borderWidth: 2,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pointStyle: 'star',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pointRadius: 6,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>yAxisID: 'y1' // Map to right axis for scale convenience in this demo</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.confounderRevealed = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Remove it</p>
+<p class="p1"><span class="Apple-converted-space">                </span>correlationChart.data.datasets.pop();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.confounderRevealed = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>correlationChart.update();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkConfounder() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const val = document.getElementById('confounder-input').value.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedback = document.getElementById('confounder-feedback');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>feedback.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(val.includes('sun') || val.includes('weather') || val.includes('summer') || val.includes('heat')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.textContent = "Correct! The Sun (Summer weather) causes people to buy glasses AND get burned.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.className = "mt-2 text-sm font-bold text-green-600";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.textContent = "Try again. What changes in the environment during June, July, and August?";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.className = "mt-2 text-sm font-bold text-amber-600";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module 3: Ranking ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('rank-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.rankOrder.forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>li.className = "flex items-center justify-between bg-stone-50 p-3 rounded border border-stone-200";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-medium text-slate-700"&gt;${index + 1}. ${item.text}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="moveItem(${index}, -1)" class="p-1 hover:bg-stone-200 rounded ${index === 0 ? 'opacity-30' : ''}"&gt;⬆️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="moveItem(${index}, 1)" class="p-1 hover:bg-stone-200 rounded ${index === state.rankOrder.length -1 ? 'opacity-30' : ''}"&gt;⬇️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function moveItem(index, direction) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newIndex = index + direction;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (newIndex &lt; 0 || newIndex &gt;= state.rankOrder.length) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Swap</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const temp = state.rankOrder[index];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.rankOrder[index] = state.rankOrder[newIndex];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.rankOrder[newIndex] = temp;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderList();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rank-feedback').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkRanking() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Correct order ids</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const correctIds = ['journal', 'gov', 'news', 'blog', 'tiktok'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Also accept slight variations like gov/journal swap as both are high, but strict for this assignment</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentIds = state.rankOrder.map(i =&gt; i.id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const feedback = document.getElementById('rank-feedback');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>feedback.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Simple strict check</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (JSON.stringify(currentIds) === JSON.stringify(correctIds)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.textContent = "Perfect! You've correctly identified the hierarchy of scientific rigor.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.className = "mt-4 text-center text-sm font-bold text-green-600 bg-green-50 p-2 rounded";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.textContent = "Not quite correct yet. Remember: Peer Review &gt; Government &gt; News &gt; Sponsored Content &gt; Unverified Social Media.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feedback.className = "mt-4 text-center text-sm font-bold text-amber-600 bg-amber-50 p-2 rounded";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module 4: Experiment ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function validateExperiment(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const iv = document.getElementById('input-iv').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const fb = document.getElementById('experiment-feedback');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (iv === 'correct') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>fb.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Check your Independent Variable. It should be the ONE thing you are purposefully changing to see if it has an effect.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Module 5: Essay ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('essay-input').addEventListener('input', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const words = e.target.value.trim().split(/\s+/).length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('word-count').textContent = e.target.value === '' ? '0 words' : words + ' words';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function submitEssay() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const text = document.getElementById('essay-input').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(text.length &lt; 20) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Please write a bit more before submitting.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rubricDisplay = document.getElementById('rubric-display');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rubricList = document.getElementById('rubric-list');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>rubricDisplay.classList.remove('opacity-50', 'pointer-events-none');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rubricDisplay.classList.add('bg-white', 'shadow-md');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rubricList.classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("Essay 'Submitted'. Review the Key Talking Points to self-assess your reflection.");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Initialization ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
